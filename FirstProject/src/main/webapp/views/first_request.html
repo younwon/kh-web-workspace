@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>나의 첫 요청 페이지</title>
+</head>
+<body>
+	<h1>서버로 요청을 보내서 동적 응답 받아오기</h1>
+	
+	<pre>
+		테이블에 현재 데이터가 저장되어있음(가정)
+		요청 시 존재하는 아이디로 입력해서 요청을 보내면 데이터가 응답
+		요청 시 존재하지 않는 아이디를 입력해서 요청을 보내면 데이터가 없습니다 하고 응답
+		을 구현해보자
+	</pre>
+	
+	<!-- 
+		사용자가 입력값을 가지고 서버로 요청 방법
+		1. form태그
+		2. JQuery에서 ajax()를 호출하여 queryString형태로 만들어서 요청
+		
+		http://127.0.0.1:8000/first/서블릿매핑값
+	 -->
+	 
+	 <form action="http://127.0.0.1:8000/first/a" method="get">
+	 	<input type="text" name="keyword">
+	 	<button type="submit">요청보내기</button>
+	 </form>
+	 
+	 <pre>
+	 	GET과 POST의 차이
+	 	GET 방식 : 
+	 	특징		: URL의 Header영역에 데이트를 포함해서 요청
+	 				-> 사용자가 입력한 값들이 URL에 노추됨 -> 보안에 취약함
+	 				-> Header영역은 전송하는 데이터의 길이가 정해져있음 -> 큰 데이터를 전달하면 초괴된 데이터는 전달됨
+	 				-> 조회(검색) 기능을 만들 때 적합 -> 즐겨찾기(북마크) == 해당 URL을 틍록해 놓는 기능
+	 				
+	 	POST 방식:
+	 	특징 : 요청 시 BODY 영역에 데이터를 포함시켜서 요청
+	 		-> 사용자가 압력한 값들이 URL에 노출되지 않음
+	 		-> 길이에 대한 제약이 없음
+	 		-> 최대 요청 받는 시간 존재함
+	 		-> 새롭게 데이터를 만들어내는 기능에 사용
+	 </pre>
+	 
+	 <h2>JSP의 등장</h2>
+	 
+	 <form action="http://127.0.0.1:8000/first/soupShop.do" method="POST">
+	 <fieldset>
+	 	<legend>국밥집 등록</legend>
+	 	상호명 : <input type="text" name="shop-name" /> <br>
+	 	주소지 : <textarea name="address"></textarea>
+	 	<button type="submit">등록하기</button>
+	 </fieldset>
+	 </form>
+	 
+	 
+</body>
+</html>
