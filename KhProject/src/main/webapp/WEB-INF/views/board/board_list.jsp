@@ -94,10 +94,10 @@ tr:hover{
          <div class="paging-area" align="center" >
         	
 
-        	   	<c:if test="${ pageInfo.currentPage ge pageInfo.pageLimit }">
+        	   	<c:if test="${ pageInfo.currentPage gt pageInfo.pageLimit }">
 	                <button 
 	                class="btn btn-outline-primary" style="color:#52b1ff;"
-	                onclick="location.href='http://127.0.0.1:8000/kh/boardlist.do?page=${ pageInfo.endPage - 1 }'">이전</button>
+	                onclick="location.href='http://127.0.0.1:8000/kh/boardlist.do?page=${ pageInfo.startPage - 1 }'">이전</button>
                 </c:if>
                 
                 <c:forEach begin="${ pageInfo.startPage }" end="${ pageInfo.endPage }" var="p">

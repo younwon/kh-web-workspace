@@ -44,8 +44,8 @@ public class BoardListController extends HttpServlet {
 		maxPage = (int)Math.ceil((double)listCount / boardLimit);
 		
 		// startPage : 하단에 보여지는 페이징 버튼의 시작 값
-		// n * pageLimit + 1
-		// n = (currentPage - 1) / pageLimit
+		// n * pageLimit + 1 : 0,1,2,3..을 startPage값으로 바꾸기
+		// n = (currentPage - 1) / pageLimit : 현재페이지를 기준으로 0,1,2,3..을 구하는 공식
 		startPage = (currentPage - 1) / pageLimit * pageLimit + 1;
 		
 		// endPage : 페이지 하단에 보여질 페이징 버튼의 끝 수
@@ -55,7 +55,7 @@ public class BoardListController extends HttpServlet {
 			endPage = maxPage;
 		}
 		
-		int offset = (currentPage -1) * boardLimit;
+		int offset = (currentPage -1) * boardLimit; //몇개의 게시물을 건너뛰기할지
 		
 		Map<String, Integer> pageInfo = Map.of("listCount", listCount,
 											   "currentPage", currentPage,

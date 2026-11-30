@@ -100,10 +100,10 @@
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav text-uppercase ml-auto">
           <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="">HOME</a>
+            <a class="nav-link js-scroll-trigger" href="${pageContext.request.contextPath}/">HOME</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#">공지사항</a>
+            <a class="nav-link js-scroll-trigger" href="http://127.0.0.1:8000/kh/notice-list.do?page=1">공지사항</a>
           </li>
           <li class="nav-item">
             <a class="nav-link js-scroll-trigger" href="http://127.0.0.1:8000/kh/boardlist.do?page=1">게시판</a>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+  <mapper namespace="noticeMapper">
+  	
+  	<select id="selectNoticeCount"
+  			resultType="_int">
+  		SELECT 
+			   COUNT(*)
+		  FROM 
+		  	   TB_NOTICE
+		 WHERE
+		 	   STATUS = 'N'
+  	</select>
+  	
+  	<select id="selectNoticeList"
+  			resultType="com.kh.notice.model.dto.NoticeDto">
+  		SELECT 
+			   NOTICE_NO
+			 , MEMBER_ID
+			 , NOTICE_TITLE
+			 , CREATE_DATE
+			 , COUNT
+		  FROM 
+		  	   TB_NOTICE
+		 WHERE 
+			   STATUS = 'N'
+		 ORDER 
+			BY 
+			   NOTICE_NO DESC
+		OFFSET
+			   #{offset} ROWS FETCH NEXT #{noticeLimit} ROWS ONLY
+  	</select>
+  	
+  	<update id="increaseCount">
+  		UPDATE
+  			   TB_NOTICE
+  		   SET
+  		   	   COUNT = COUNT + 1
+  		 WHERE
+  		 	   NOTICE_NO = #{noticeNO}
+  		   AND
+  		   	   STATUS = 'N'
+  	</update>
+  	
+  	<select id="selectNotice"
+  			resultType="com.kh.notice.model.dto.NoticeDto">
+  		SELECT
+  			   NOTICE_NO
+  			 , MEMBER_ID
+  			 , NOTICE_TITLE
+  			 , NOTICE_CONTENT
+  			 , COUNT
+  		  FROM
+  		  	   TB_NOTICE
+  		 WHERE
+  		 	   STATUS = 'N'
+  		   AND
+  		   	   NOTICE_NO = #{noticeNo}
+  	</select>
+  	
+  	<insert id="insertNotice">
+  		INSERT
+  		  INTO
+  		  	   TB_NOTICE
+  		  	   (
+  		  	   NOTICE_NO
+  		  	 , NOTICE_TITLE
+  		  	 , NOTICE_CONTENT
+  		  	 , MEMBER_ID
+  		  	   )
+  		VALUES
+  			   (
+  			   SEQ_NNO.NEXTVAL
+  			 , #{noticeTitle}
+  			 , #{noticeContent}
+  			 , 'admin' 
+  			   )
+  	</insert>
+  	
+  </mapper>
