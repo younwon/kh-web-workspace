@@ -19,14 +19,16 @@
   			resultType="com.kh.notice.model.dto.NoticeDto">
   		SELECT 
 			   NOTICE_NO
-			 , MEMBER_ID
+			 , MEMBER_NAME memberId
 			 , NOTICE_TITLE
 			 , CREATE_DATE
 			 , COUNT
 		  FROM 
 		  	   TB_NOTICE
+		  JOIN
+		  	   TB_MEMBER USING (MEMBER_ID)
 		 WHERE 
-			   STATUS = 'N'
+			   TB_NOTICE.STATUS = 'N'
 		 ORDER 
 			BY 
 			   NOTICE_NO DESC
@@ -49,14 +51,16 @@
   			resultType="com.kh.notice.model.dto.NoticeDto">
   		SELECT
   			   NOTICE_NO
-  			 , MEMBER_ID
+  			 , MEMBER_NAME memberId
   			 , NOTICE_TITLE
   			 , NOTICE_CONTENT
   			 , COUNT
   		  FROM
   		  	   TB_NOTICE
+  		  JOIN
+  		  	   TB_MEMBER USING(MEMBER_ID)
   		 WHERE
-  		 	   STATUS = 'N'
+  		 	   TB_NOTICE.STATUS = 'N'
   		   AND
   		   	   NOTICE_NO = #{noticeNo}
   	</select>
@@ -79,5 +83,30 @@
   			 , 'admin' 
   			   )
   	</insert>
+  	
+  	<update id="updateNotice"
+  			parameterType="com.kh.notice.model.dto.NoticeDto">
+  		UPDATE
+  			   TB_NOTICE
+  		   SET
+  		   	   NOTICE_TITLE = #{noticeTitle}
+  		   	 , NOTICE_CONTENT = #{noticeContent}
+  		 WHERE
+  		 	   STATUS = 'N'
+  		   AND
+  		   	   NOTICE_NO = #{noticeNo}
+  		   	   
+  	</update>
+  	
+  	<update id="deleteNotice">
+  		UPDATE
+  			   TB_NOTICE
+  		   SET
+  		   	   STATUS = 'Y'
+  		 WHERE
+  		 	   STATUS = 'N'
+  		   AND
+  		   	   NOTICE_NO = #{noticeNo}
+  	</update>
   	
   </mapper>

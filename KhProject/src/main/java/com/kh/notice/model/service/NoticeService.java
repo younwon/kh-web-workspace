@@ -60,4 +60,32 @@ public class NoticeService {
 		
 	}
 
+	public NoticeDto selectNoticeForm(Long noticeNo) {
+		SqlSession session = Template.getSqlSession();
+		NoticeDto notice = nd.selectNotice(session, noticeNo);
+		session.close();
+		return notice;
+	}
+
+	public int updateNotice(NoticeDto notice) {
+		SqlSession session = Template.getSqlSession();
+		int result = nd.updateNotice(session, notice);
+		if (result > 0) {
+			session.commit();
+		}
+		session.close();
+		return result;
+	}
+
+	public int deleteNotice(Long noticeNo) {
+		SqlSession session = Template.getSqlSession();
+		int result = nd.deleteNotice(session, noticeNo);
+		if (result > 0) {
+			session.commit();
+		}
+		session.close();
+		
+		return result;
+	}
+
 }

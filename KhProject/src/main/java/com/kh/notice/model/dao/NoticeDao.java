@@ -29,4 +29,12 @@ public class NoticeDao {
 		return session.insert("noticeMapper.insertNotice", notice);
 	}
 
+	public int updateNotice(SqlSession session, NoticeDto notice) {
+		return session.update("noticeMapper.updateNotice", notice);
+	}
+
+	public int deleteNotice(SqlSession session, Long noticeNo) {
+		return session.update("noticeMapper.deleteNotice", noticeNo);
+	}
+
 }

@@ -46,7 +46,7 @@
 		          <c:if test="${ memberId eq 'admin' }">
 			          <a 
 			            class="btn" 
-			            href=""
+			            href="http://127.0.0.1:8000/kh/notice-update-form.do?noticeNo=${ notice.noticeNo }"
 			      		style="background-color: orange; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8"
 			      		>수정</a>&nbsp;&nbsp;
 			          
@@ -55,6 +55,14 @@
 			            href="" 
 			      		style="background-color: red; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8"
 			      		>삭제</a>&nbsp;&nbsp;
+			      		
+			      		<form action="http://127.0.0.1:8000/kh/delete-notice.do?noticeNo=${ notice.noticeNo }" method="post">
+			      		 <button type="submit"
+			      		 		 style="background-color: red; height: 40px; color: white; border: 0px solid #388E3C; opacity: 0.8"
+			      		 		 onclick="return confirm('정말로 삭제 하실건가요?')">
+			      		 		 삭제</button>
+			      		</form>
+			      		
 		          </c:if>
 		      </div>
 		    </div>
