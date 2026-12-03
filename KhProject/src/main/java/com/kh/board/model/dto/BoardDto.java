@@ -10,7 +10,10 @@ public class BoardDto {
 	private int count;
 	private Date createDate;
 	private String status;
+	private String themeColor;
+	private String src;
 	
+
 	public BoardDto() {
 		super();
 	}
@@ -25,6 +28,22 @@ public class BoardDto {
 		this.count = count;
 		this.createDate = createDate;
 		this.status = status;
+	}
+	
+	public String getThemeColor() {
+		return themeColor;
+	}
+
+	public void setThemeColor(String themeColor) {
+		this.themeColor = themeColor;
+	}
+
+	public String getSrc() {
+		return src;
+	}
+
+	public void setSrc(String src) {
+		this.src = src;
 	}
 
 	public Long getBoardNo() {

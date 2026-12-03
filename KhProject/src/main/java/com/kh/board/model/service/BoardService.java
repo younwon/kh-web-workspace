@@ -1,5 +1,6 @@
 package com.kh.board.model.service;
 
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -8,6 +9,8 @@ import org.apache.ibatis.session.SqlSession;
 import com.kh.board.model.dao.BoardDao;
 import com.kh.board.model.dto.AttachmentDto;
 import com.kh.board.model.dto.BoardDto;
+import com.kh.board.model.dto.CeneBoardDto;
+import com.kh.board.model.dto.ReplyDto;
 import com.kh.board.model.vo.BoardResponse;
 import com.kh.common.Template;
 
@@ -69,6 +72,65 @@ public class BoardService {
 		
 		return br;
 	}
+
+	public int insertCeneBoard(CeneBoardDto cbd) {
+		SqlSession session = Template.getSqlSession();
+		int result = 0;
+		try {
+			result = bd.insertCeneBoard(session, cbd);
+			
+			if (result > 0) {
+				// 게시글 작성에 성공 > 첨부파일의 정보를 INSERT > 첨부파일의 개수만큼
+				List<AttachmentDto> files = cbd.getFiles();
+				for (AttachmentDto file : files) {
+					file.setRefBno(cbd.getBoardNo());
+					
+					result = bd.insertAttachment(session, file);
+					
+					if (result == 0) {
+						throw new RuntimeException();
+					}
+				}
+			}
+			
+		} catch (Exception e) {
+			session.rollback();
+			result = 0;
+		} finally {
+			if (result > 0) {
+				session.commit();
+			}
+			session.close();
+		}
+		
+		return result;
+	}
+
+	public List<BoardDto> selectCeneList() {
+		SqlSession session = Template.getSqlSession();
+		List<BoardDto> boards = bd.selectCeneList(session);
+		session.close();
+		return boards;
+	}
+
+	public CeneBoardDto selectCene(Long boardNo) {
+		SqlSession session = Template.getSqlSession();
+		CeneBoardDto cbd = bd.selectCene(session, boardNo);
+		session.close();
+		return cbd;
+	}
+
+	public int insertReply(ReplyDto rd) {
+		SqlSession session = Template.getSqlSession();
+		int result = bd.insertReply(session, rd);
+		if (result > 0) {
+			session.commit();
+		}
+		session.close();
+		return result;
+	}
+	
+	
 }
 
 

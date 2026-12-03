@@ -77,18 +77,42 @@
 		</div>
 		</div>
 		<div id="reply-area">
+			<script>
+				function insertReply(){
+					$.ajax({
+						url : 'http://127.0.0.1:8000/kh/insert-reply.do',
+						type : 'post',
+						data : {
+							replyContent : document.querySelector("#reply-content").value,
+							boardNo : ${ board.boardNo }
+						},
+						success : result => {
+							console.log(result);
+						}
+					});
+				}
+			</script>
 			
 			<table class="form-group" align="center">
 				<thead>
 					<tr>
 						<th>댓글작성</th>
 						
+							<c:choose>
+								<c:when test="${ loginMember ne null }">
+									<td>
+										<textarea id="reply-content" cols="50" rows="3" style="resize:none;" class="form-control"></textarea>
+									</td>
+									<td><button onclick="insertReply()" class="btn" style="width : 100%; height : 100%; background-color: #52b1ff; color : white;">댓글등록</button></td>
+								</c:when>
+								<c:otherwise>
+									<td>
+										<textarea readonly cols="50" rows="3" style="resize:none;" class="form-control">로그인 후 이용가능한 서비스입니다.</textarea>
+									</td>
+									<td><button class="btn" style="width : 100%; height : 100%; background-color: #52b1ff; color : white;">댓글등록</button></td>
+								</c:otherwise>							
+							</c:choose>
 							
-							<td>
-								<textarea readonly cols="50" rows="3" style="resize:none;" class="form-control">로그인 후 이용가능한 서비스입니다.</textarea>
-							</td>
-							<td><button class="btn" style="width : 100%; height : 100%; background-color: #52b1ff; color : white;">댓글등록</button></td>
-
 					</tr>
 				</thead>
 				<tbody>
