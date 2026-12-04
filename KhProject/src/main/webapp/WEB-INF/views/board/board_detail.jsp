@@ -88,9 +88,36 @@
 						},
 						success : result => {
 							console.log(result);
+							
+							if(result.code === '100'){
+								alertify.alert('추카포카', '댓글작성성공~~');
+								document.querySelector('#reply-content').value = '';
+								selectReply();
+							}
 						}
 					});
-				}
+				};
+				window.onload = () => {
+					selectReply();
+				};
+				
+				function selectReply(){
+					$.ajax({
+						url : `http://127.0.0.1:8000/kh/reply.do?boardNo=${board.boardNo}`,
+						success : result => {
+							console.log(result);
+							
+							const el = result.map(e => `
+												<tr>
+													<td>\${e.replyWriter}</td>
+													<td>\${e.replyContent}</td>
+													<td>\${e.createDate}</td>
+												</tr>
+											`).join('');
+							document.querySelector("#tbody").innerHTML = el;
+						}
+					});
+				};
 			</script>
 			
 			<table class="form-group" align="center">
@@ -115,7 +142,7 @@
 							
 					</tr>
 				</thead>
-				<tbody>
+				<tbody id='tbody'>
 				
 				</tbody>
 			</table>

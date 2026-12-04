@@ -240,6 +240,25 @@
   			   )
   	</insert>
   	
+  	<select id="selectReply"
+  			resultType="com.kh.board.model.dto.ReplyDto">
+  		SELECT
+  			   REPLY_NO
+  			 , REPLY_CONTENT
+  			 , MEMBER_NAME replyWriter
+  			 , CREATE_DATE
+  		  FROM
+  		  	   TB_REPLY
+  		  JOIN
+  		  	   TB_MEMBER ON (REPLY_WRITER = MEMBER_ID)
+  		 WHERE
+  		 	   TB_REPLY.STATUS = 'N'
+  		   AND
+  		   	   REF_BNO = #{boardNo}
+  		 ORDER
+  		 	BY
+  		 	   REPLY_NO DESC
+  	</select>
   </mapper>
   
   

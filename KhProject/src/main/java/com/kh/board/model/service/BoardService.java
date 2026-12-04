@@ -129,6 +129,13 @@ public class BoardService {
 		session.close();
 		return result;
 	}
+
+	public List<ReplyDto> selectReply(Long boardNo) {
+		SqlSession session = Template.getSqlSession();
+		List<ReplyDto> reply = bd.selectReply(session, boardNo);
+		session.close();
+		return reply;
+	}
 	
 	
 }

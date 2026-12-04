@@ -55,4 +55,8 @@ public class BoardDao {
 	public int insertReply(SqlSession session, ReplyDto rd) {
 		return session.insert("boardMapper.insertReply", rd);
 	}
+
+	public List<ReplyDto> selectReply(SqlSession session, Long boardNo) {
+		return session.selectList("boardMapper.selectReply", boardNo);
+	}
 }
